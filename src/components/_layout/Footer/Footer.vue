@@ -4,7 +4,7 @@
     .col
       span Шатова Валерия Сергеевна
       span ИНН 370219835613
-      a(href="mailto:valeriya.artist@mail.ru", target="blank") valeriya.artist@mail.ru
+      a(href="mailto:shatova.art@mail.ru", target="blank") shatova.art@mail.ru
     .col
       router-link.t18(:to="{ name: 'Offer'}") Публичная оферта
       router-link.t18(:to="{ name: 'Policy'}") Политика конфиденциальности
