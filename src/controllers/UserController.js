@@ -152,14 +152,24 @@ export default function UserController (auth, modalQueue, sideMenu) {
 
   const restore = async payload => {
     if (!payload) return
+
+    const uuid = router.currentRoute.value.query.uuid
+
+    if (typeof uuid !== 'string' || !uuid) {
+      setError('Некорректная ссылка восстановления пароля')
+      return
+    }
+
     const response = await fetch(`${API_BASE_URL}/restore`, {
       method: 'POST',
       headers: {
-        uuid: router.currentRoute.value.query.uuid
+        uuid
       },
       body: payload
     })
+
     const res = await response.json()
+
     if (response.ok) return res.mess
     else setError(res.err)
   }

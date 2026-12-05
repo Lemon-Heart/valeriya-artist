@@ -38,19 +38,25 @@ export default {
       else return true
     })
 
-    const handleFormSubmit = () => {
+    const handleFormSubmit = async () => {
+      if (error.value) return
+
       const data = new FormData()
       data.append('pass', pass.value)
-      store.user.restore(data).then((mess) => {
-        router.push({ query: {} })
-        store.modalQueue.removeAll()
-        store.modalQueue.push({
-          key: 'UiMessage',
-          component: UiMessage,
-          props: {
-            message: mess
-          }
-        })
+
+      const mess = await store.user.restore(data)
+
+      if (!mess) return
+
+      await router.replace({ query: {} })
+
+      store.modalQueue.removeAll()
+      store.modalQueue.push({
+        key: 'UiMessage',
+        component: UiMessage,
+        props: {
+          message: mess
+        }
       })
     }
 

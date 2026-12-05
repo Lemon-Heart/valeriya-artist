@@ -12,7 +12,10 @@ export default {
     const router = useRouter()
 
     onMounted(() => {
-      router.replace({ name: 'Course' })
+      router.replace({
+        name: 'Course',
+        query: router.currentRoute.value.query
+      })
     })
 
     return {}
